@@ -999,7 +999,14 @@ grub_diskfilter_vg_register (struct grub_diskfilter_vg *vg)
 
       err = validate_lv(lv);
       if (err)
-	return err;
+	{
+	  grub_dprintf ("lvm", "Skipping invalid LV %s\n", lv->name);
+	  lv->segment_count = 0;
+	  lv->segments = NULL;
+	  lv->size = 0;
+	  grub_errno = GRUB_ERR_NONE;
+	  continue;
+	}
       lv->number = lv_num++;
 
       if (lv->fullname)

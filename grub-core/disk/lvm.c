@@ -908,8 +908,9 @@ grub_lvm_detect (grub_disk_t disk,
 			  grub_free (ignored_feature->lv);
 			  grub_free (ignored_feature);
 			}
-		      grub_lvm_free_ignored_feature_lvs (ignored_feature_lvs);
-		      goto fail4;
+		      grub_errno = GRUB_ERR_NONE;
+		      skip_lv = 1;
+		      break;
 		    }
 		  else
 		    {
